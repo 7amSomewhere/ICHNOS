@@ -50,3 +50,7 @@ You can edit the Groovy files in VS Code and run the installed scripts in QuPath
 ## Cite ICHNOS
 
 Use [CITATION.cff](CITATION.cff) for the software citation and record the version or commit you used. The [credits and citations](docs/credits.md) page lists the relevant methods, dependencies and bundled assets.
+
+## License
+
+The ICHNOS source code is licensed under the [GNU General Public License, version 3](LICENSE). The bundled Chakra Petch fonts are licensed separately under the [SIL Open Font License 1.1](scripts/ichnos/assets/fonts/OFL.txt).
