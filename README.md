@@ -1,36 +1,52 @@
 # ICHNOS
 
-ICHNOS is an interactive QuPath workflow for fluorescence image analysis. It detects or reuses nuclei, measures signals in configurable channels, and lets you tune region-specific cutoffs before saving counts. Each accepted nucleus can contribute to multiple marker totals and is counted once in a combined-marker result.
+**Interactive fluorescence analysis for QuPath**
+
+[Try the example](examples/README.md) · [Install in QuPath](#install-in-qupath) · [Workflow guide](docs/workflow.md) · [Cite ICHNOS](#cite-ichnos)
+
+ICHNOS lets you see which cells pass your cutoffs as you work. Start with one set of nuclei, choose the fluorescence channels and regions you want to analyse, and review marker calls before saving and exporting your counts.
+
+![The ICHNOS preview showing a shared Green-channel cutoff and separate pass and fail counts for two synthetic regions.](docs/images/ichnos-preview.png)
+
+*The included synthetic example, shown with one intensity cutoff across two annotations.*
 
 ## Try the example
 
-[Create a small synthetic QuPath project](examples/README.md) to practise adjusting cutoffs, applying marker calls and exporting counts.
+The example has **16 synthetic cells, two regions, and two marker channels**. It comes with known counts so you can adjust a cutoff, apply the analysis, and check the exported result. QuPath can run the example using its existing nuclei. [Open the example walkthrough](examples/README.md)
 
 ## Install in QuPath
 
-1. Create or open a QuPath project, then open a fluorescence image. Give your analysis annotations unique names or classes.
-2. Copy the complete `scripts` folder into the folder that contains your `.qpproj` file. Keep `scripts/ichnos` and its assets together.
-3. In QuPath's script editor, open and run [ICHNOS.groovy](scripts/ICHNOS.groovy). In project setup, choose a nuclear counterstain, add the markers you want to quantify, and map each analysis region to an annotation name or class.
-4. Choose **Existing** to reuse QuPath cell objects that have nucleus outlines. To detect new nuclei, install the StarDist extension and select a compatible `.pb` model in project setup. The original workflow used StarDist extension 0.6.0 with QuPath 0.7.x. [StarDist setup and model downloads](https://qupath.readthedocs.io/en/stable/docs/deep/stardist.html)
-5. Choose whether to use a nucleus quality classifier. You can use cutoffs alone, train your own classifier, or import a compatible QuPath Random Trees object classifier.
+1. Open a fluorescence image in a QuPath project. Give each analysis annotation a unique name or class.
+2. Copy the complete `scripts` folder into the folder that contains your `.qpproj` file.
+3. In QuPath's script editor, open and run [ICHNOS.groovy](scripts/ICHNOS.groovy). In project setup, choose your nuclear counterstain, add marker channels, and map each region to its annotation name or class.
+4. Choose **Existing** to reuse cell objects with nucleus outlines. For new detections, choose **StarDist** and select a compatible `.pb` model. A nucleus quality classifier is optional. [StarDist installation and model downloads](https://qupath.readthedocs.io/en/stable/docs/deep/stardist.html)
+
+Compatibility checks covered **QuPath 0.7.0 and 0.7.1**. The StarDist checks used extension **0.6.0**.
+
+## Review and export
+
+Select the image for analysis with **Use this image for this animal**. ICHNOS tracks one selected image per sample ID. Tune a cutoff for one annotation or choose **All annotations on this image** to adjust it across regions and see the results side by side.
+
+Enable filters with **Include in scoring** and check **Combined result**. You can also mark individual cells positive or negative. Each marker total includes its double-positive cells. The combined result counts the shared cells once.
+
+| In the preview | What it does |
+| --- | --- |
+| **Save settings** | Saves your cutoff choices for later. |
+| **Apply** | Saves the scoring results for the current image. |
+| **Export all saved results** | Collects applied counts and densities into CSV files. |
+
+New projects write a compact CSV at `ichnos/ICHNOS_counts.csv` and a detailed CSV under `export_details/`. The transfer controls let you reuse settings across images. Before using counts in a study, check representative images against manual annotations. [Workflow and export details](docs/workflow.md)
+
+## Project scripts
 
 | Script | Purpose |
 | --- | --- |
 | [ICHNOS.groovy](scripts/ICHNOS.groovy) | Open the analysis preview. |
-| [ICHNOS - Project Setup.groovy](scripts/ICHNOS%20-%20Project%20Setup.groovy) | Review or revise channels, regions and detector settings. |
+| [ICHNOS - Project Setup.groovy](scripts/ICHNOS%20-%20Project%20Setup.groovy) | Edit channels, regions and detector settings. |
 | [ICHNOS - Export Saved Results.groovy](scripts/ICHNOS%20-%20Export%20Saved%20Results.groovy) | Export applied counts and densities across the project. |
 
-## Analyse an image
+You can edit the Groovy files in VS Code and run the installed scripts in QuPath. [Source guide](docs/source-guide.md) · [QuPath's guide to external editors](https://qupath.readthedocs.io/en/stable/docs/scripting/scripting_setups.html)
 
-1. In the preview, click **Use this image for this animal** to select the image for analysis. ICHNOS uses one image per sample ID. Prepare nuclei or update measurements as needed, then review the nuclear counterstain and each marker.
-2. Use **Include in scoring** to enable cutoffs and **Combined result** to review them together. **All annotations on this image** lets you tune a cutoff across the configured regions in the current image.
-3. Use **Apply** to commit the reviewed results for the current image. **Save settings** stores slider choices. Use the separate transfer controls when you intend to apply settings to other images.
-4. Use **Export counts** to collect applied results for the project. New projects write `ichnos/ICHNOS_counts.csv` and a detailed CSV. See [Analyzing and exporting results](docs/workflow.md).
+## Cite ICHNOS
 
-## Edit in Visual Studio Code
-
-Open this folder with **File → Open Folder** in VS Code. Edit the Groovy files here and run the installed scripts inside QuPath. When developing against a test project, copy the updated `scripts` folder into that project and run its launcher. You can also open the installed script directly in VS Code for local testing. [QuPath's guide to external editors](https://qupath.readthedocs.io/en/stable/docs/scripting/scripting_setups.html)
-
-See [Source guide](docs/source-guide.md) for the code layout and [Credits](docs/credits.md) for dependencies and publications.
-
-Review detections and cutoffs against representative images and manual annotations before relying on counts in a study.
+Use [CITATION.cff](CITATION.cff) for the software citation and record the version or commit you used. The [credits and citations](docs/credits.md) page lists the relevant methods, dependencies and bundled assets.

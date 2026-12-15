@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use ICHNOS in your work, please cite this software and the applicable dependencies listed in docs/credits.md."
+title: "ICHNOS"
+type: software
+authors:
+  - given-names: "Panagiotis"
+    family-names: "Papadimitropoulos"
+    affiliation: "Linköping University"
