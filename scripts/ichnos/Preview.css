@@ -1,0 +1,104 @@
+
+.analysis-preview {
+    -fx-font-family: "Chakra Petch";
+    -fx-font-size: 14px;
+    -fx-background-color: #101013;
+    -fx-base: #262229;
+    -fx-accent: #b96c9f;
+    -fx-focus-color: #b96c9f;
+    -fx-faint-focus-color: transparent;
+    -fx-control-inner-background: #17151b;
+    -fx-text-background-color: #ebe6ed;
+}
+.analysis-preview .label, .analysis-preview .check-box { -fx-text-fill: #ebe6ed; }
+.preview-header { -fx-padding: 20 24 18 24; -fx-background-color: #151418; -fx-border-color: transparent transparent #352c38 transparent; }
+.preview-heading { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #f5eff5; }
+.analysis-preview .preview-muted { -fx-text-fill: #b8adb9; -fx-line-spacing: 3; }
+.analysis-preview .preview-kicker { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #9f92a3; }
+.analysis-preview .preview-field-label { -fx-font-weight: bold; -fx-text-fill: #ddd3df; }
+.analysis-preview .model-status { -fx-text-fill: #c8b5cb; -fx-padding: 0 0 2 0; }
+.analysis-preview .region-choice { -fx-font-weight: bold; }
+.preview-card { -fx-background-color: #1b191f; -fx-background-radius: 9; -fx-border-color: #3b303f; -fx-border-radius: 9; -fx-padding: 18; }
+.analysis-preview .preview-card-title { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #f2eaf2; }
+.analysis-preview .preview-tally { -fx-background-color: #251b27; -fx-background-radius: 5; -fx-text-fill: #e0c0db; -fx-padding: 10 12 10 12; }
+.analysis-preview .tab-pane { -fx-tab-min-height: 36; -fx-tab-min-width: 110; -fx-tab-max-height: 36; }
+.analysis-preview .tab-pane .tab-header-area { -fx-padding: 10 20 0 20; }
+.analysis-preview .tab-pane .tab-header-background { -fx-background-color: #101013; }
+.analysis-preview .tab-pane .tab { -fx-background-color: #1b191f; -fx-background-radius: 6 6 0 0; -fx-padding: 6 12 6 12; }
+.analysis-preview .tab-pane .tab:selected { -fx-background-color: #372638; -fx-border-color: transparent transparent #be78a8 transparent; -fx-border-width: 0 0 3 0; }
+.analysis-preview .tab-pane .tab-label { -fx-text-fill: #e5dbe7; -fx-font-weight: bold; }
+.analysis-preview .tab-pane .tab-content-area { -fx-background-color: #101013; }
+.analysis-preview .scroll-pane { -fx-background-color: transparent; -fx-padding: 0; }
+.analysis-preview .scroll-pane > .viewport { -fx-background-color: #101013; }
+.analysis-preview .button, .analysis-preview .combo-box { -fx-background-radius: 5; -fx-padding: 8 12 8 12; }
+.analysis-preview .button { -fx-cursor: hand; }
+.analysis-preview .primary-button { -fx-background-color: #92527e; -fx-text-fill: white; -fx-font-weight: bold; }
+.analysis-preview .primary-button:hover { -fx-background-color: #aa648f; }
+.analysis-preview .apply-button { -fx-background-color: #42283e; -fx-text-fill: #f1dfea; -fx-font-weight: bold; }
+.analysis-preview .apply-button:hover { -fx-background-color: #5a3551; }
+.analysis-preview .copy-button { -fx-background-color: #3c293c; -fx-text-fill: #e5cfe2; }
+.analysis-preview .copy-button:hover { -fx-background-color: #52384f; }
+.analysis-preview .text-field { -fx-background-radius: 4; -fx-padding: 8 10 8 10; }
+.analysis-preview .slider { -fx-padding: 8 0 8 0; }
+.analysis-preview .titled-pane > .title { -fx-background-color: #1b191f; -fx-background-radius: 5; -fx-padding: 10 12 10 12; }
+.analysis-preview .titled-pane > .content { -fx-background-color: #151418; -fx-border-color: #342b39; }
+.preview-footer { -fx-padding: 16 22 14 22; -fx-background-color: #151418; -fx-border-color: #352c38 transparent transparent transparent; }
+.analysis-preview .preview-status { -fx-text-fill: #b6a8bb; -fx-font-size: 12px; }
+
+/* Mauve-to-magenta slider colours describe cutoff strictness; review sliders describe flag frequency. */
+.analysis-preview .directional-slider .track {
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-pref-height: 6px;
+    -fx-padding: 3px;
+}
+.analysis-preview .directional-slider.strict-to-right .track {
+    -fx-background-color: linear-gradient(to right, #4c424f 0%, #81566f 50%, #bf72a4 100%);
+}
+.analysis-preview .directional-slider.strict-to-left .track {
+    -fx-background-color: linear-gradient(to right, #bf72a4 0%, #81566f 50%, #4c424f 100%);
+}
+.analysis-preview .directional-slider:disabled .track {
+    -fx-background-color: #454047;
+}
+.analysis-preview .directional-slider .thumb {
+    -fx-background-color: #e3c4d9;
+    -fx-background-insets: 0;
+    -fx-background-radius: 20;
+    -fx-border-color: #514454;
+    -fx-border-radius: 20;
+    -fx-border-width: 1px;
+    -fx-pref-width: 15px;
+    -fx-pref-height: 15px;
+}
+.analysis-preview .directional-slider .thumb:hover,
+.analysis-preview .directional-slider:focused .thumb {
+    -fx-background-color: #f4dced;
+    -fx-border-color: #db91bf;
+}
+.analysis-preview .directional-slider:disabled .thumb {
+    -fx-background-color: #6b636e;
+}
+.analysis-preview .slider-direction-label { -fx-font-size: 11px; }
+.analysis-preview .slider-direction-label.permissive-end { -fx-text-fill: #bca9b9; }
+.analysis-preview .slider-direction-label.strict-end { -fx-text-fill: #e8aad1; }
+
+.analysis-preview.setup-root > .viewport { -fx-background-color:#101013; }
+
+
+/* Persistent activity feedback: animated when no reliable work total exists. */
+.analysis-preview .operation-status { -fx-padding: 3 0 1 0; }
+.analysis-preview .operation-state { -fx-font-size: 12px; -fx-font-weight: bold; }
+.analysis-preview .operation-detail, .analysis-preview .operation-time { -fx-font-size: 12px; -fx-text-fill: #c9bccd; }
+.analysis-preview .operation-progress { -fx-pref-height: 8px; -fx-max-height: 8px; }
+.analysis-preview .operation-progress > .track { -fx-background-color: #2b242e; -fx-background-radius: 5; -fx-background-insets: 0; }
+.analysis-preview .operation-progress > .bar { -fx-background-color: -fx-accent; -fx-background-radius: 5; -fx-background-insets: 0; -fx-padding: 4px; }
+
+
+/* One short lab-logo welcome per QuPath session. */
+.intro-screen { -fx-background-color: #101013; -fx-font-family: "Chakra Petch"; }
+.intro-screen .intro-title { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #f1e6ef; }
+.intro-screen .intro-caption { -fx-font-size: 14px; -fx-text-fill: #bfaec0; }
+.intro-screen .intro-line { -fx-background-color: #b96c9f; -fx-background-radius: 2; }
+.intro-screen .intro-skip { -fx-background-color: transparent; -fx-border-color: #453347; -fx-border-radius: 5; -fx-background-radius: 5; -fx-text-fill: #cba8c0; -fx-cursor: hand; }
+.intro-screen .intro-skip:hover { -fx-background-color: #302031; -fx-text-fill: #f0d9e9; }

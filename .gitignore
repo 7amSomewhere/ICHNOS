@@ -1,0 +1,20 @@
+# QuPath project files and generated analysis
+*.qpproj
+*.qpproj.backup
+*.qpdata
+*.qpdata.backup
+/data/
+/classifiers/
+/resources/
+/models/
+/ichnos/
+/scripts/ichnos/assets/ichnos-logo.png
+*.pb
+*.svs
+*.ndpi
+*.czi
+*.lif
+*.tif
+*.tiff
+*.csv
+*.xlsx
